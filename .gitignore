@@ -1,0 +1,7 @@
+credentials*
+id_ed25519*
+*.pem
+*.key
+.env
+*.db
+AdminLinux*.pdf
