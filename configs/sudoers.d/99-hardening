@@ -1,0 +1,8 @@
+
+Defaults logfile="/var/log/sudo.log"
+Defaults log_input, log_output
+Defaults iolog_dir="/var/log/sudo-io"
+Defaults timestamp_timeout=5
+Defaults passwd_tries=3
+Defaults umask=0027
+root@hermes-sec-srv:/etc/sudoers.d#

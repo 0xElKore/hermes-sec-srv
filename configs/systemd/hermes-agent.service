@@ -1,0 +1,27 @@
+[Unit]
+Description=Hermes Agent Gateway & OpenAI-Compatible API Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hermes
+Group=hermes
+WorkingDirectory=/var/lib/hermes
+
+# Variables d'environnement de base (TMPDIR contourne /tmp monté en noexec)
+Environment="HERMES_HOME=/var/lib/hermes"
+Environment="TMPDIR=/var/lib/hermes/tmp"
+Environment="PYTHONUNBUFFERED=1"
+EnvironmentFile=/var/lib/hermes/.env
+
+ExecStart=/opt/hermes/app/.hermes/bin/hermes gateway run
+Restart=on-failure
+RestartSec=5s
+
+# --- Durcissement et Sandboxing Systemd (ANSSI BP-028) ---
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/hermes

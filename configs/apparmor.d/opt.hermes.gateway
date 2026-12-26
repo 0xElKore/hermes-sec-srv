@@ -1,0 +1,46 @@
+#include <tunables/global>
+
+profile hermes-agent-hardening /opt/hermes/app/.hermes/bin/hermes flags=(attach_disconnected) {
+  #include <abstractions/base>
+  #include <abstractions/nameservice>
+  #include <abstractions/ssl_certs>
+
+  # Interdiction stricte sur /home, /root et fichiers sensibles d'authentification
+  deny /home/ r,
+  deny /home/** rwkl,
+  deny /root/ r,
+  deny /root/** rwkl,
+  deny /etc/shadow{,-} rwl,
+  deny /etc/gshadow{,-} rwl,
+  deny /etc/sudoers{,.d/**} rwl,
+  deny /etc/ssh/ssh_host_* rwl,
+  deny /etc/ssl/private/** rwl,
+
+  # Application et données Hermes
+  /opt/hermes/** rwkix,
+  /var/lib/hermes/ rw,
+  /var/lib/hermes/** rwkmix,
+
+  # Accès système (à resserrer selon les besoins réels de l'agent)
+  /{,usr/}bin/** rix,
+  /{,usr/}sbin/** rix,
+  /{,usr/}lib{,32,64}/** rm,
+  /usr/lib/** rmix,
+  /etc/** r,
+  /proc/** r,
+  /sys/** r,
+  /var/log/** rw,
+  /tmp/** rwk,
+  /var/tmp/** rwk,
+  /dev/tty rw,
+
+  # Réseau (garder inet6 uniquement si utile malgré sysctl)
+  network inet stream,
+  network inet dgram,
+  network inet6 stream,
+  network inet6 dgram,
+  network unix stream,
+  network unix dgram,
+
+  #include <local/opt.hermes.gateway>
+}

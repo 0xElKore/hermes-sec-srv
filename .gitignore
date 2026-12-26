@@ -5,3 +5,5 @@ id_ed25519*
 .env
 *.db
 AdminLinux*.pdf
+notes
+id_hermes*
